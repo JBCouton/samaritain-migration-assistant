@@ -65,6 +65,8 @@ final class Plugin {
 		if ( is_admin() ) {
 			$this->admin = new Admin();
 			$this->admin->init();
+
+			( new Ajax() )->init();
 		}
 	}
 

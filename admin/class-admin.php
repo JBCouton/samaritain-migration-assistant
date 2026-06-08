@@ -117,12 +117,28 @@ class Admin {
 			true
 		);
 
+		$checker = new \Samaritain\MigrationAssistant\Security_Check();
+
 		wp_localize_script(
 			'sama-ma-admin',
 			'samaMA',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'sama_ma_ajax' ),
+				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+				'nonce'     => wp_create_nonce( 'sama_ma_ajax' ),
+				'checkIds'  => $checker->get_check_ids(),
+				'batchSize' => 4,
+				'i18n'      => array(
+					'scanning'  => __( 'Analyse en cours…', 'samaritain-migration-assistant' ),
+					'done'      => __( 'Analyse terminée', 'samaritain-migration-assistant' ),
+					'error'     => __( 'Une erreur est survenue pendant l’analyse.', 'samaritain-migration-assistant' ),
+					'high'      => __( 'Criticité haute', 'samaritain-migration-assistant' ),
+					'medium'    => __( 'Criticité moyenne', 'samaritain-migration-assistant' ),
+					'low'       => __( 'Criticité faible', 'samaritain-migration-assistant' ),
+					'neutral'   => __( 'Non vérifiable', 'samaritain-migration-assistant' ),
+					'pass'      => __( 'Conforme', 'samaritain-migration-assistant' ),
+					'fixWith'   => __( 'Corrigé par Samaritain Security :', 'samaritain-migration-assistant' ),
+					'noIssues'  => __( 'Aucun problème détecté. Excellent !', 'samaritain-migration-assistant' ),
+				),
 			)
 		);
 	}
