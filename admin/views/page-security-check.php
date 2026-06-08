@@ -156,6 +156,40 @@ if ( null === $score_val ) {
 					<li><span class="sama-ma__dot is-low"></span><?php echo esc_html( sprintf( '%d %s', (int) $c['low'], $sev_label['low'] ) ); ?></li>
 				</ul>
 			</div>
+
+			<?php
+			$fixable = 0;
+			foreach ( $fails as $fr ) {
+				if ( ! empty( $fr['samaritain_feature'] ) ) {
+					++$fixable;
+				}
+			}
+			?>
+			<?php if ( $fixable > 0 ) : ?>
+				<div class="sama-ma__score-cta">
+					<p class="sama-ma__score-cta-text">
+						<span class="dashicons dashicons-shield-alt"></span>
+						<?php
+						printf(
+							esc_html(
+								/* translators: 1: nombre de problèmes corrigeables, 2: nombre total de problèmes. */
+								_n(
+									'%1$d des %2$d problèmes est corrigé automatiquement par Samaritain Security, sans configuration.',
+									'%1$d des %2$d problèmes sont corrigés automatiquement par Samaritain Security, sans configuration.',
+									$fixable,
+									'samaritain-migration-assistant'
+								)
+							),
+							(int) $fixable,
+							(int) count( $fails )
+						);
+						?>
+					</p>
+					<a class="button button-primary button-hero" href="https://samaritain-security.com/" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Obtenir une licence', 'samaritain-migration-assistant' ); ?>
+					</a>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php if ( ! empty( $fails ) ) : ?>

@@ -3,7 +3,7 @@
  * Plugin Name:       Samaritain Migration Assistant & Security Check
  * Plugin URI:        https://samaritain-security.com/
  * Description:       Audit de sécurité gratuit de votre site WordPress et assistant de migration vers Samaritain Security depuis votre extension de sécurité actuelle. Ce plugin envoie des statistiques d'usage anonymes et agrégées à Samaritain Security pour améliorer le produit. Aucune donnée personnelle ni information relative à votre site n'est transmise.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Samaritain
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // --- Constantes ------------------------------------------------------------
 
-define( 'SAMA_MA_VERSION', '0.1.0' );
+define( 'SAMA_MA_VERSION', '0.1.1' );
 define( 'SAMA_MA_FILE', __FILE__ );
 define( 'SAMA_MA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAMA_MA_URL', plugin_dir_url( __FILE__ ) );
