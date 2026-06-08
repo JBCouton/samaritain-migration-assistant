@@ -1,0 +1,28 @@
+# Dépendances
+/vendor/
+/node_modules/
+composer.lock
+package-lock.json
+
+# Build / dist
+/build/
+/dist/
+*.zip
+
+# Outils & qualité
+.phpcs.cache
+.phpunit.result.cache
+/coverage/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & temporaires
+*.log
+err.txt
