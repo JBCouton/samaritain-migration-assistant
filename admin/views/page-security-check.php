@@ -68,6 +68,43 @@ if ( null === $score_val ) {
 		<?php esc_html_e( 'Analyse de la configuration de sécurité de votre site WordPress. Toutes les vérifications sont conçues pour ne jamais produire de faux positif.', 'samaritain-migration-assistant' ); ?>
 	</p>
 
+	<?php
+	$detector  = new \Samaritain\MigrationAssistant\Detector();
+	$detected  = $detector->detect();
+	$primary   = $detector->get_primary();
+	$migration_url = admin_url( 'admin.php?page=samaritain-migration-migration' );
+	?>
+	<div class="sama-ma__plugin-panel">
+		<h2><?php esc_html_e( 'Plugin de sécurité en place', 'samaritain-migration-assistant' ); ?></h2>
+		<?php if ( $primary ) : ?>
+			<p>
+				<span class="sama-ma__badge sev-medium"><?php esc_html_e( 'Détecté', 'samaritain-migration-assistant' ); ?></span>
+				<strong><?php echo esc_html( $primary['name'] ); ?></strong>
+				<?php if ( '' !== $primary['version'] ) : ?>
+					<span class="sama-ma__meta">v<?php echo esc_html( $primary['version'] ); ?></span>
+				<?php endif; ?>
+				— <?php esc_html_e( 'actif', 'samaritain-migration-assistant' ); ?>
+			</p>
+			<p class="sama-ma__issue-impact">
+				<?php esc_html_e( 'L’audit de sa configuration et la prévisualisation de migration vers Samaritain Security sont disponibles dans l’assistant.', 'samaritain-migration-assistant' ); ?>
+			</p>
+			<a class="button button-primary" href="<?php echo esc_url( $migration_url ); ?>"><?php esc_html_e( 'Voir la migration', 'samaritain-migration-assistant' ); ?></a>
+		<?php elseif ( ! empty( $detected ) ) : ?>
+			<p>
+				<?php esc_html_e( 'Une extension de sécurité est installée mais inactive :', 'samaritain-migration-assistant' ); ?>
+				<?php
+				$names = array();
+				foreach ( $detected as $d ) {
+					$names[] = $d['name'] . ' (' . ( '' !== $d['version'] ? 'v' . $d['version'] : __( 'inactive', 'samaritain-migration-assistant' ) ) . ')';
+				}
+				echo esc_html( implode( ', ', $names ) );
+				?>
+			</p>
+		<?php else : ?>
+			<p><?php esc_html_e( 'Aucune extension de sécurité tierce détectée. Votre site repose uniquement sur la configuration WordPress par défaut.', 'samaritain-migration-assistant' ); ?></p>
+		<?php endif; ?>
+	</div>
+
 	<p>
 		<button type="button" class="button button-primary button-hero" id="sama-ma-scan">
 			<?php echo $has_run ? esc_html__( 'Relancer l’analyse', 'samaritain-migration-assistant' ) : esc_html__( 'Lancer l’analyse', 'samaritain-migration-assistant' ); ?>

@@ -274,6 +274,21 @@
 	vertical-align: text-bottom;
 }
 
+/* Panneau plugin en place -------------------------------------------------- */
+
+.sama-ma__plugin-panel {
+	margin: 16px 0;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.sama-ma__plugin-panel h2 {
+	margin-top: 0;
+	font-size: 15px;
+}
+
 /* Cartes (dashboard) ------------------------------------------------------- */
 
 .sama-ma__cards {
